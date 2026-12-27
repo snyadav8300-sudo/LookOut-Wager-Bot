@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: lookout-wager-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u -m wager_bot
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: SHEET_URL
+        value: https://docs.google.com/spreadsheets/d/1-PL-kUsmqWlIndbpfUGW9b36dX-LPSfozbjmzG7LSA8/edit?usp=sharing
+      - key: CACHE_TTL_SECONDS
+        value: "300"
+      - key: SETUP_STATE_FILE
+        value: data/server_setups.json
+      - key: LOG_LEVEL
+        value: INFO
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DISCLAIMER_ENABLED
+        value: "true"
+      - key: DISCLAIMER_CHANNEL_ID
+        value: "1546457705768816681"
+      - key: SUPPORT_TICKET_CHANNEL_ID
+        value: "1410326670463995904"
+      - key: DISCLAIMER_INTERVAL_SECONDS
+        value: "7200"
+      - key: DISCLAIMER_DELETE_AFTER_SECONDS
+        value: "3600"
+      - key: ALLOWED_GUILD_ID
+        value: "1223005329936089139"
+      - key: LOG_CHANNEL_ID
+        value: "1416457623070445598"
+      - key: SUBMISSION_ROLE_ID
+        value: "1502574664457650279"
+      - key: CHAT_RULES_CHANNEL_ID
+        value: "0"
+      - key: USERNAME_BONUS_CHANNEL_ID
+        value: "0"
+      - key: CHAT_RULES_INTERVAL_HOURS
+        value: "6"
+      - key: USERNAME_BONUS_INTERVAL_HOURS
+        value: "6"
+      - key: RESUBMISSION_COOLDOWN_DAYS
+        value: "7"

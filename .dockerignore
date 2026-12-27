@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.env.*
+.cache
+.local
+.pythonlibs
+.venv
+__pycache__
+*.pyc
+tests
+README.md
+data/server_setups.json
